@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Inspector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <div class="title">Privacy Inspector</div>
+        <div id="pageUrl" class="subtitle">—</div>
+      </div>
+      <div class="score">
+        <div id="scoreValue" class="scoreValue">—</div>
+        <div id="scoreGrade" class="scoreGrade">—</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Privacy Score</h2>
+        <ul id="scoreReasons" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Conexões de terceiros</h2>
+        <div class="meta" id="thirdPartyMeta">—</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Domínio</th>
+              <th>Tipo</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody id="thirdPartyConnections"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Cookies</h2>
+        <div class="grid">
+          <div>
+            <h3>1ª parte</h3>
+            <div class="meta" id="fpCookiesMeta">—</div>
+            <table class="table">
+              <thead><tr><th>Nome</th><th>Domínio</th><th>Tipo</th></tr></thead>
+              <tbody id="fpCookies"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3>3ª parte</h3>
+            <div class="meta" id="tpCookiesMeta">—</div>
+            <table class="table">
+              <thead><tr><th>Nome</th><th>Domínio</th><th>Tipo</th></tr></thead>
+              <tbody id="tpCookies"></tbody>
+            </table>
+          </div>
+        </div>
+        <h3>Supercookies (heurísticas)</h3>
+        <ul id="supercookies" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Storage / IndexedDB</h2>
+        <div class="grid">
+          <div>
+            <h3>localStorage</h3>
+            <table class="table">
+              <thead><tr><th>Chave</th><th>Tamanho</th></tr></thead>
+              <tbody id="localStorage"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3>sessionStorage</h3>
+            <table class="table">
+              <thead><tr><th>Chave</th><th>Tamanho</th></tr></thead>
+              <tbody id="sessionStorage"></tbody>
+            </table>
+          </div>
+        </div>
+        <h3>IndexedDB</h3>
+        <ul id="indexedDB" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Fingerprinting</h2>
+        <div class="meta" id="fpMeta">—</div>
+        <table class="table">
+          <thead><tr><th>API</th><th>Método</th><th>Detalhe</th></tr></thead>
+          <tbody id="fpDetails"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Cookie Syncing (heurística)</h2>
+        <div class="meta" id="syncMeta">—</div>
+        <table class="table">
+          <thead><tr><th>Host</th><th>Parâmetros</th><th>URL</th></tr></thead>
+          <tbody id="cookieSync"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Possível Hijacking / Hooking</h2>
+        <h3>Scripts externos suspeitos</h3>
+        <ul id="suspiciousScripts" class="list"></ul>
+
+        <h3>Redirecionamentos suspeitos</h3>
+        <ul id="suspiciousRedirects" class="list"></ul>
+      </section>
+
+      <footer class="footer">
+        <button id="refresh" class="button">Atualizar</button>
+        <button id="reset" class="button buttonSecondary">Resetar</button>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
