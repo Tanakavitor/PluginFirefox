@@ -2,7 +2,7 @@
 
 Extensão para Firefox que detecta e apresenta vetores comuns de rastreamento/violação de privacidade durante a navegação.
 
-## O que a extensão mostra (ao clicar no ícone)
+## O que a extensão mostra 
 
 - **Conexões a domínios de terceira parte**: lista domínios externos contatados
 - **Cookies** no carregamento da página:
